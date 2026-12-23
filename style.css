@@ -1,0 +1,37 @@
+:root{color-scheme:dark;--red:#a3231f;--amp:#f2a02e;--txt:#e9e7e3;--line:#ffffff1c;--glass:linear-gradient(145deg,#ffffff12,#ffffff05)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;display:flex;min-height:100vh;color:var(--txt);font:14px/1.45 system-ui,sans-serif;background:radial-gradient(circle at 80% 0,#3a0d0c,transparent 45%),radial-gradient(circle at 10% 100%,#1d1d22,transparent 50%),#030304 fixed}
+#side{position:sticky;top:0;height:100vh;width:190px;flex:none;display:flex;flex-direction:column;gap:6px;padding:14px;border-right:1px solid var(--line);background:var(--glass);backdrop-filter:blur(18px)}
+#side strong{font-size:20px;letter-spacing:2px;margin-bottom:12px}#side small{display:block;font-size:10px;color:var(--amp)}
+#side button{text-align:left}
+#work{flex:1;min-width:0;padding:16px}
+h1,h2{font-family:"Arial Narrow",Impact,sans-serif;letter-spacing:1px;margin:0 0 8px}
+section,.cards .card,.pedal,.track,.strip,#drop,.top,.top+nav{background:var(--glass);border:1px solid var(--line);border-radius:14px;box-shadow:inset 0 1px #ffffff14,0 10px 30px #0008}
+section{padding:14px;margin:12px 0}
+button,select,input,.file,.btn{font:inherit;color:var(--txt);background:linear-gradient(#ffffff1f,#ffffff08);border:1px solid var(--line);border-radius:9px;padding:6px 11px;cursor:pointer;transition:.2s}
+option{background:#141416}button:hover,.btn:hover,.file:hover{border-color:#ffffff55}
+button.on,button.main{background:var(--red)}:focus-visible{outline:2px solid var(--amp)}
+input[type=range]{accent-color:var(--amp);padding:0}.file input{display:none}
+.bar,.row,.module>div:not(#board){display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#m-home>.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.cards .card{text-align:left;padding:24px}.cards b{display:block;font-size:18px}
+#m-daw>div,#m-master>div,#m-split>div{align-items:stretch;flex-direction:column}
+#m-daw>.top{flex-direction:row;align-items:center;padding:10px}
+#m-daw[data-v=pedals] .tracks,#m-daw[data-v=studio] .pedals{display:none}
+#bpm{width:70px}#dev{max-width:160px}
+#board{display:flex;flex-wrap:wrap;gap:14px;padding:14px 0}
+.pedal{width:210px;padding:12px;border-top:5px solid var(--c)}.pedal h3{display:flex;justify-content:space-between;margin:0 0 8px;font-size:14px}
+.led{width:10px;height:10px;border-radius:50%;background:#400}.pedal:not(.off) .led{background:#ff3b30;box-shadow:0 0 9px #ff3b30}
+.knobs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:11px}
+.knob{position:relative;width:46px;height:46px;margin:auto;border-radius:50%;border:2px solid #666;background:radial-gradient(circle at 35% 30%,#666,#0a0a0a 70%);cursor:ns-resize;touch-action:none}
+.knob::after{content:"";position:absolute;left:20px;top:3px;width:3px;height:15px;background:var(--amp);transform-origin:50% 18px;transform:rotate(var(--a))}
+.foot{display:flex;gap:4px;margin-top:10px}.foot button{flex:1;padding:4px}
+.track{padding:10px;margin-bottom:8px}canvas{max-width:100%;background:#0006;border-radius:8px}.track canvas,.ch canvas,#wave,.lane{display:block;width:100%;height:60px}
+.lane{cursor:ew-resize;touch-action:none;margin-bottom:4px}
+#mixer{display:flex;gap:8px;overflow-x:auto}.strip{flex:0 0 190px;padding:8px}.strip input[type=text]{width:100%}
+.ctl{display:grid;grid-template-columns:1fr auto;font-size:12px}.ctl input{grid-column:1/3;width:100%}.fader input{writing-mode:vertical-lr;direction:rtl;height:110px;justify-self:center}
+#m-master #master{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px 16px}
+pre{white-space:pre-wrap}#drop{display:grid;gap:4px;text-align:center;padding:30px}progress,audio{width:100%}
+.ch{display:grid;grid-template-columns:230px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.ch h3{margin:0;border-left:5px solid var(--c);padding-left:8px}
+#seek{flex:1;min-width:160px}
+@media(max-width:700px){body{display:block}#side{position:static;width:auto;height:auto;flex-direction:row;flex-wrap:wrap}.ch{grid-template-columns:1fr}}

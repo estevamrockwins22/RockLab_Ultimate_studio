@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROCKLAB ULTIMATE STUDIO</title><link rel="stylesheet" href="style.css"></head><body>
+<nav id="side"><strong>ROCKLAB<small>ULTIMATE STUDIO</small></strong><button data-go="home">Início</button><button data-go="studio">Estúdio</button><button data-go="pedals">Pedaleira e Amps</button><button data-go="split">Separar stems</button><button data-go="master">Mix e Master</button></nav>
+<div id="work">
+<div id="m-home" class="module"><h1>O que vamos produzir?</h1><div class="cards"><button class="card" data-go="studio"><b>Gravar e editar</b><span>Pistas, gravação, projeto e exportação</span></button><button class="card" data-go="split"><b>Separar instrumentos</b><span>As stems vão direto para as pistas</span></button><button class="card" data-go="pedals"><b>Abrir pedaleira</b><span>Pedais, amplificadores e gabinete</span></button><button class="card" data-go="master"><b>Masterizar</b><span>Mesa, análise e perfis de rock</span></button></div></div>
+<div id="m-daw" class="module" hidden>
+<div>
+  <h1>ROCKLAB STUDIO AI</h1>
+  <nav>
+    <button id="mic">Ligar entrada</button><select id="dev" aria-label="Dispositivo de entrada"></select>
+    <button id="rec">● Gravar</button><button id="play">▶ Tocar</button><button id="stop">■ Parar</button>
+    <label>BPM <input id="bpm" type="number" value="120" min="40" max="240"></label>
+    <button id="metro">Metrônomo</button><canvas id="meter" width="120" height="24"></canvas>
+  </nav>
+</div>
+<p id="msg" role="status">Use fones de ouvido ao ligar a entrada, para evitar microfonia.</p>
+<div>
+  <section class="pedals">
+    <h2>Pedaleira e amplificadores</h2>
+    <div class="bar">
+      <select id="preset" aria-label="Preset"></select>
+      <select id="add" aria-label="Adicionar pedal"></select>
+      <label class="file">Carregar IR (WAV)<input id="ir" type="file" accept=".wav"></label>
+    </div>
+    <div id="board"></div>
+  </section>
+  <section class="tracks">
+    <h2>Pistas</h2>
+    <div class="bar">
+      <label class="file">Importar áudio<input id="imp" type="file" accept="audio/*" multiple></label>
+      <button id="save">Salvar projeto</button><button id="open">Abrir projeto</button>
+      <button id="tomaster">Enviar mix para Masterização</button><button id="wav">Exportar mix WAV</button>
+    </div>
+    <div id="tracks"></div>
+  </section>
+</div>
+</div>
+<div id="m-split" class="module" hidden>
+<div><h1>ROCKSPLIT AI</h1><p>Separação de instrumentos no seu navegador. A música não sai do computador.</p></div>
+<div>
+<label id="drop" tabindex="0"><strong>Importar música</strong><span>Clique ou arraste WAV, MP3, FLAC, OGG, M4A ou AAC</span><input id="file" type="file" accept="audio/*,.flac,.m4a,.aac" hidden></label>
+<p id="msg" role="status"></p>
+
+<section id="info" hidden>
+<h2 id="name"></h2><p id="meta"></p><canvas id="wave" width="1000" height="90"></canvas>
+<audio id="preview" controls></audio>
+<div class="row">
+<label>Qualidade <select id="quality"><option value="0.1">Rápida</option><option value="0.25" selected>Equilibrada</option><option value="0.5">Alta (mais lenta)</option></select></label>
+<label>Processador <select id="device"><option value="auto">WebGPU, se houver</option><option value="wasm">WebAssembly (CPU)</option></select></label>
+<label title="Use se o download automático falhar">Modelo local (.onnx) <input id="model" type="file" accept=".onnx"></label>
+</div>
+<button id="split" class="main">Separar instrumentos</button>
+</section>
+
+<section id="proc" hidden>
+<h2 id="stage"></h2><progress id="bar" max="1"></progress><p id="detail"></p>
+<button id="cancel">Cancelar</button>
+</section>
+
+<section id="studio" hidden>
+<div class="row transport">
+<button id="play" class="main" title="Espaço">Reproduzir</button><button id="restart">Reiniciar</button>
+<input id="seek" type="range" min="0" step="0.1" value="0" aria-label="Posição"><span id="time"></span>
+<label>Master <input id="master" type="range" min="0" max="1.5" step="0.01" value="1"></label>
+<button id="muteAll">Mute geral</button>
+<button id="orig" title="Compara o original com a soma das seis faixas">Ouvir original</button>
+</div>
+<div id="channels"></div>
+<div class="row">
+<label>WAV <select id="bits"><option value="16">16-bit</option><option value="24" selected>24-bit</option><option value="32">32-bit float</option></select></label>
+<button id="zip" class="main">Baixar todas as stems (ZIP)</button>
+</div>
+<p id="report"></p>
+</section>
+
+<div>Modelo: HTDemucs 6S (Meta AI, licença MIT), build ONNX “Audisect”, cerca de 143 MB, baixado do Hugging Face na primeira vez. O modelo não tem uma faixa própria de cordas: violino e cordas orquestrais saem em “Cordas, synths e outros”. A faixa de piano costuma ter mais vazamentos que as demais.</div>
+</div>
+</div>
+<div id="m-master" class="module" hidden>
+<div><h1>ROCKMASTER AI</h1>
+<label class="btn" title="WAV, MP3, OGG, FLAC, AIFF (conforme o navegador)">Importar faixas<input id="file" type="file" multiple accept="audio/*" hidden></label>
+<button id="play" title="Atalho: Espaço">Tocar</button><button id="stop">Parar</button>
+<button id="ab" title="Atalho: B">A/B: Processado</button><output id="time">0:00.0</output>
+<button id="save">Salvar preset</button><button id="load">Carregar preset</button><button id="reset">Restaurar</button>
+<output id="status">Importe faixas para começar</output></div>
+<div>
+<section><h2>Timeline</h2><p class="hint">Arraste uma forma de onda para mudar o início da faixa.</p><div id="timeline"></div></section>
+<section><h2>Mesa de mixagem</h2><div id="mixer"></div></section>
+<section><h2>Master e masterização assistida</h2>
+<p class="hint">Análise e perfis são algoritmos DSP locais, não um modelo de IA generativa.</p>
+<select id="profile"></select> <button id="analyze">Analisar mix</button> <button id="auto">Masterizar</button>
+<pre id="report">Sem análise.</pre><div id="master"></div></section>
+<section><h2>Analisadores</h2><canvas id="spec" width="600" height="180"></canvas><canvas id="scope" width="180" height="180"></canvas><output id="meters"></output></section>
+<section><h2>Exportar WAV</h2>
+<select id="rate"><option>44100</option><option selected>48000</option><option>88200</option><option>96000</option></select>
+<select id="bits"><option value="16">16-bit PCM</option><option value="24" selected>24-bit PCM</option><option value="32">32-bit float</option></select>
+<label><input id="norm" type="checkbox"> Normalizar pico em -1 dBFS</label> <button id="export">Exportar</button></section>
+</div></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="script.js"></script></body></html>
